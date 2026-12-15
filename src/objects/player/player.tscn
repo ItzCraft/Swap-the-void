@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://csmoho6bfy7ef"]
+
+[ext_resource type="Script" uid="uid://beujhyrac0rgx" path="res://src/objects/player/player.gd" id="1_hdm51"]
+[ext_resource type="Texture2D" uid="uid://bv2comti2us88" path="res://assets/sprites/player/fork.png" id="2_hdm51"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eh4ne"]
+radius = 31.016125
+
+[node name="Player" type="CharacterBody2D" unique_id=1934754180 groups=["player"]]
+z_index = 1
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_hdm51")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1278027766]
+position = Vector2(-1.1111112, 1.1920929e-07)
+scale = Vector2(0.11525342, 0.123731606)
+texture = ExtResource("2_hdm51")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=372814625]
+shape = SubResource("CircleShape2D_eh4ne")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1037440849]
+visibility_layer = 2
+zoom = Vector2(0.7, 0.7)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.07
+drag_top_margin = 0.07
+drag_right_margin = 0.07
+drag_bottom_margin = 0.07

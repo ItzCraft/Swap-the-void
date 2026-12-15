@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d1cfqnctvwhm4"]
+
+[ext_resource type="Script" uid="uid://cwjtf6fabl82n" path="res://game.gd" id="1_7uq6d"]
+[ext_resource type="Script" uid="uid://c716loferwwys" path="res://src/world/level_generator.gd" id="2_3msxb"]
+[ext_resource type="PackedScene" uid="uid://csmoho6bfy7ef" path="res://src/objects/player/player.tscn" id="2_kc8ui"]
+[ext_resource type="PackedScene" uid="uid://bbnaicwsnrp30" path="res://src/world/control.tscn" id="3_bs6l1"]
+[ext_resource type="Script" uid="uid://bp0g4wnr2jufk" path="res://src/data/puzzle_data.gd" id="5_pk08u"]
+[ext_resource type="Resource" uid="uid://kg1dqppx8mse" path="res://src/data/puzzles/puzzle_1.tres" id="6_wqvko"]
+
+[node name="Game" type="Node" unique_id=762156575]
+script = ExtResource("1_7uq6d")
+player_scene = ExtResource("2_kc8ui")
+hub_scene = ExtResource("3_bs6l1")
+
+[node name="LevelGenerator" type="Node" parent="." unique_id=2103283589]
+script = ExtResource("2_3msxb")
+puzzle_pool = Array[ExtResource("5_pk08u")]([ExtResource("6_wqvko")])
+metadata/_custom_type_script = "uid://c716loferwwys"

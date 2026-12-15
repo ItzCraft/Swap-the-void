@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://by6d266amg0jf"]
+
+[ext_resource type="Script" uid="uid://b1foagp0lxmkt" path="res://src/world/layer/tile_change_handle.gd" id="1_wh2qs"]
+
+[node name="Node" type="Node" unique_id=1399413373]
+script = ExtResource("1_wh2qs")

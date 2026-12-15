@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://babhjhf2medq2"]
+
+[ext_resource type="PackedScene" uid="uid://csmoho6bfy7ef" path="res://src/objects/player/player.tscn" id="1_1cvxw"]
+[ext_resource type="PackedScene" uid="uid://by6d266amg0jf" path="res://src/world/layer/node.tscn" id="2_s0hog"]
+[ext_resource type="PackedScene" uid="uid://bcnfg3loibket" path="res://src/objects/layers/layer.tscn" id="4_tunjo"]
+[ext_resource type="PackedScene" uid="uid://dpibsvhfofwca" path="res://src/objects/layers/layer_2.tscn" id="4_y7jny"]
+
+[node name="Node2D" type="Node2D" unique_id=582023495]
+
+[node name="LevelManager" parent="." unique_id=1399413373 instance=ExtResource("2_s0hog")]
+
+[node name="Player" parent="." unique_id=1934754180 instance=ExtResource("1_1cvxw")]
+position = Vector2(-68, 118)
+
+[node name="Layers" type="Node" parent="." unique_id=2121264065]
+
+[node name="Layer_2" parent="Layers" unique_id=1629560997 instance=ExtResource("4_tunjo")]
+position = Vector2(2.3841858e-07, 1.1920929e-07)
+scale = Vector2(0.4, 0.4)
+
+[node name="Layer_1" parent="Layers" unique_id=483694743 instance=ExtResource("4_y7jny")]
+position = Vector2(4.7683716e-07, 1.9073486e-06)
+scale = Vector2(0.4, 0.4)

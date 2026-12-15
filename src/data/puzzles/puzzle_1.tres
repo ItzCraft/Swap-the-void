@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PuzzleData" format=3 uid="uid://kg1dqppx8mse"]
+
+[ext_resource type="PackedScene" uid="uid://bcnfg3loibket" path="res://src/objects/layers/layer.tscn" id="1_01x0f"]
+[ext_resource type="Script" uid="uid://bp0g4wnr2jufk" path="res://src/data/puzzle_data.gd" id="1_d71py"]
+[ext_resource type="PackedScene" uid="uid://dpibsvhfofwca" path="res://src/objects/layers/layer_2.tscn" id="2_h6770"]
+
+[resource]
+script = ExtResource("1_d71py")
+layers = Array[PackedScene]([ExtResource("1_01x0f"), ExtResource("2_h6770")])
+difficuly = 2
+min_level = 0
+metadata/_custom_type_script = "uid://bp0g4wnr2jufk"

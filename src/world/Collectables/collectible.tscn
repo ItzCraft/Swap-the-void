@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dgtdusemr522i"]
+
+[ext_resource type="Script" uid="uid://cnfp64l4oerct" path="res://src/world/Collectables/collectible.gd" id="1_7dp8l"]
+[ext_resource type="Texture2D" uid="uid://csgqn8n2jqtii" path="res://assets/sprites/collectable/collectable.png" id="2_wuyal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh4ne"]
+size = Vector2(88, 74)
+
+[node name="Collectible" type="Area2D" unique_id=284873484]
+script = ExtResource("1_7dp8l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1185922637]
+shape = SubResource("RectangleShape2D_eh4ne")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1515055946]
+position = Vector2(2.861023e-06, 9.536743e-07)
+scale = Vector2(2.9374998, 2.4375)
+texture = ExtResource("2_wuyal")
