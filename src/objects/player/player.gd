@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal layer_change(id: int)
 
 var speed: float = 1000
+var DEBUG: bool = true
 
 func _ready() -> void:
 	pass
@@ -12,6 +13,9 @@ func _physics_process(delta: float) -> void:
 	
 func _process(delta: float) -> void:
 	change_layer()
+	if Input.is_action_just_pressed("g"):
+		Events.collect_all.emit()
+		
 	
 	
 func calcalate_velocity():

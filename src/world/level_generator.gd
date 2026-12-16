@@ -9,7 +9,7 @@ var rng := RandomNumberGenerator.new()
 func generate(level: int, run_seed: int) -> Level:
 	rng.seed = hash([run_seed, level])  # same seed + level = same level
 
-	var layer_count := 2 if level < 4 else 3
+	var layer_count := 2
 	var result := Level.new()
 	result.setup_layers(layer_count)
 
@@ -56,7 +56,9 @@ func _pick_puzzle(level: int, layer_count: int, used: Array[PuzzleData]) -> Puzz
 	var max_difficulty := 1.0 + level * 0.5
 
 	var candidates: Array[PuzzleData] = []
+	print("--- picking | level ", level, " | layers ", layer_count, " | max difficulty ", max_difficulty, " | pool size ", puzzle_pool.size())
 	for p in puzzle_pool:
+		print(p.resource_path, " | layers=", p.layers.size(), " | min_level=", p.min_level, " | difficulty=", p.difficulty, " | weight=", p.weight)
 		if p.layers.size() == layer_count and level >= p.min_level and p.difficulty <= max_difficulty:
 			candidates.append(p)
 

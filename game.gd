@@ -11,6 +11,7 @@ var remaining := 0
 
 func _ready() -> void:
 	Events.collectible_picked.connect(_on_collectible_picked)
+	Events.collect_all.connect(_on_collect_all)
 	GameState.new_run()
 	start_level()
 
@@ -39,6 +40,10 @@ func _on_collectible_picked() -> void:
 	if remaining <= 0:
 		_show_hub.call_deferred()  # deferred because we're inside a physics callback
 
+# DEBUG function to insta collect all collectibles
+func _on_collect_all() -> void:
+	remaining = 1
+	Events.collectible_picked.emit()
 
 func _show_hub() -> void:
 	_clear_current()

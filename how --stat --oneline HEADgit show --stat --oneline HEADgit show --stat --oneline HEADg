@@ -1,0 +1,59 @@
+[33m8d4db4b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Initial commit
+ .editorconfig                                      |   4 [32m+[m
+ .gitattributes                                     |   2 [32m+[m
+ .gitignore                                         |   3 [32m+[m
+ assets/sprites/collectable/collectable.png         | Bin [31m0[m -> [32m321[m bytes
+ assets/sprites/collectable/collectable.png.import  |  40 [32m+++[m
+ assets/sprites/player/fork.png                     | Bin [31m0[m -> [32m10351[m bytes
+ assets/sprites/player/fork.png.import              |  40 [32m+++[m
+ .../sprites/tiles/testing/test_tile1-connect.png   | Bin [31m0[m -> [32m5048[m bytes
+ .../tiles/testing/test_tile1-connect.png.import    |  40 [32m+++[m
+ assets/sprites/tiles/testing/test_tile1-corner.png | Bin [31m0[m -> [32m4276[m bytes
+ .../tiles/testing/test_tile1-corner.png.import     |  40 [32m+++[m
+ assets/sprites/tiles/testing/test_tile1-midway.png | Bin [31m0[m -> [32m4479[m bytes
+ .../tiles/testing/test_tile1-midway.png.import     |  40 [32m+++[m
+ assets/sprites/tiles/testing/test_tile1.png        | Bin [31m0[m -> [32m5564[m bytes
+ assets/sprites/tiles/testing/test_tile1.png.import |  40 [32m+++[m
+ .../sprites/tiles/testing/test_tile2-connect.png   | Bin [31m0[m -> [32m5072[m bytes
+ .../tiles/testing/test_tile2-connect.png.import    |  40 [32m+++[m
+ assets/sprites/tiles/testing/test_tile2-corner.png | Bin [31m0[m -> [32m4285[m bytes
+ .../tiles/testing/test_tile2-corner.png.import     |  40 [32m+++[m
+ assets/sprites/tiles/testing/test_tile2-midway.png | Bin [31m0[m -> [32m4597[m bytes
+ .../tiles/testing/test_tile2-midway.png.import     |  40 [32m+++[m
+ assets/sprites/tiles/testing/test_tile2.png        | Bin [31m0[m -> [32m5591[m bytes
+ assets/sprites/tiles/testing/test_tile2.png.import |  40 [32m+++[m
+ game.gd                                            |  60 [32m+++++[m
+ game.gd.uid                                        |   1 [32m+[m
+ hub.gd                                             |   6 [32m+[m
+ hub.gd.uid                                         |   1 [32m+[m
+ icon.svg                                           |   1 [32m+[m
+ icon.svg.import                                    |  43 [32m+++[m
+ project.godot                                      |  90 [32m+++++++[m
+ src/autoload/Events.gd                             |   3 [32m+[m
+ src/autoload/Events.gd.uid                         |   1 [32m+[m
+ src/autoload/GameState.gd                          |  22 [32m++[m
+ src/autoload/GameState.gd.uid                      |   1 [32m+[m
+ src/data/puzzle_data.gd                            |   7 [32m+[m
+ src/data/puzzle_data.gd.uid                        |   1 [32m+[m
+ src/data/puzzles/puzzle_1.tres                     |  12 [32m+[m
+ src/game.tscn                                      |  18 [32m++[m
+ src/objects/layers/layer.tscn                      | 297 [32m+++++++++++++++++++++[m
+ src/objects/layers/layer_2.tscn                    |  39 [32m+++[m
+ src/objects/node_2d.tscn                           |  23 [32m++[m
+ src/objects/player/player.gd                       |  41 [32m+++[m
+ src/objects/player/player.gd.uid                   |   1 [32m+[m
+ src/objects/player/player.tscn                     |  30 [32m+++[m
+ src/world/Collectables/collectible.gd              |  14 [32m+[m
+ src/world/Collectables/collectible.gd.uid          |   1 [32m+[m
+ src/world/Collectables/collectible.tscn            |  18 [32m++[m
+ src/world/control.tscn                             |  17 [32m++[m
+ src/world/layer/level.gd                           |  15 [32m++[m
+ src/world/layer/level.gd.uid                       |   1 [32m+[m
+ src/world/layer/node.tscn                          |   6 [32m+[m
+ src/world/layer/tile_change_handle.gd              |  40 [32m+++[m
+ src/world/layer/tile_change_handle.gd.uid          |   1 [32m+[m
+ src/world/level_generator.gd                       |  81 [32m++++++[m
+ src/world/level_generator.gd.uid                   |   1 [32m+[m
+ src/world/math.gd                                  |   4 [32m+[m
+ src/world/math.gd.uid                              |   1 [32m+[m
+ 57 files changed, 1307 insertions(+)

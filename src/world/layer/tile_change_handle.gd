@@ -22,6 +22,7 @@ func _layer_change(direction: int) -> void:
 
 
 func can_change(layer: int) -> bool:
+	
 	return layer >= 0 and layer < layers.size()
 
 

@@ -13,5 +13,5 @@ script = ExtResource("1_i7f77")
 
 [node name="ContinueButton" type="Button" parent="." unique_id=1438988311]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_right = 152.0
+offset_bottom = 103.0
