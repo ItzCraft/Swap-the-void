@@ -31,9 +31,13 @@ func generate(level: int, run_seed: int) -> Level:
 				instances.append(scene.instantiate() as Node2D) # Instantiate puzzle's layers but don't add it to the root tree yet.
 
 			var entry_pos := _marker_pos(instances[0], "Entry") #Entry node pos at Layer1
-			var exit_pos := _marker_pos(instances[0], "Exit") #Exit node pos at Layer1
-			var offset := (cursor - entry_pos).snapped(_tile_size(instances[0])) # Moves layer by (cursor-entry_pos) to make puzzle's Entry match position of previous puzzles Exit
+			var exits := _get_exits(instances[0])
+			var exit_pos := Vector2.ZERO
+			if not exits.is_empty():
+				exit_pos = exits[rng.randi_range(0, exits.size() - 1)].position
 			
+			var offset := (cursor - entry_pos).snapped(_tile_size(instances[0])) # Moves layer by (cursor-entry_pos) to make puzzle's Entry match position of previous puzzles Exit
+		
 			var cells := _puzzle_cells(instances, offset)
 			var shared := 0
 			for key in cells:
@@ -71,6 +75,13 @@ func _tile_size(layer_root: Node2D) -> Vector2:
 		if map.tile_set != null:
 			return Vector2(map.tile_set.tile_size)
 	return Vector2(16, 16)
+	
+func _get_exits(layer_root: Node2D) -> Array[Marker2D]:
+	var exits: Array[Marker2D] = []
+	for child in layer_root.get_children():
+		if child is Marker2D and child.name.begins_with("Exit"):
+			exits.append(child)
+	return exits
 
 # Goes throught every single painted tile on TileMapLayer
 func _puzzle_cells(instances: Array[Node2D], offset: Vector2) -> Dictionary:
@@ -87,7 +98,7 @@ func _puzzle_cells(instances: Array[Node2D], offset: Vector2) -> Dictionary:
 
 # Find amount of puzzles that can appear on current level
 func _puzzle_count(level: int) -> int:
-	return clampi(1 + int(level / 3.0), 1, 5)  # level 1-2: one puzzle, 3-5: two, ...
+	return clampi(1 + int(level / 3.0), 1, 99)  # level 1-2: one puzzle, 3-5: two, ...
 
 
 # Return a position of given node name, and current layer root path. Please do not use with non-Marker2D nodes.
