@@ -14,7 +14,7 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	change_layer()
 	if Input.is_action_just_pressed("g"):
-		Events.collect_all.emit()
+		Events.collect_all.emit(GameState.level)
 		
 	
 	

@@ -14,6 +14,18 @@ func _ready() -> void:
 	Events.collect_all.connect(_on_collect_all)
 	GameState.new_run()
 	start_level()
+	DiscordRPC.app_id = 1587758235660587140 # Application ID
+	DiscordRPC.details = "Delevoping..."
+	DiscordRPC.state = "Delevoping..."
+	DiscordRPC.large_image = "swap_the_void" # Image key from "Art Assets"
+	DiscordRPC.large_image_text = "Delevoping..."
+	DiscordRPC.small_image = "boss" # Image key from "Art Assets"
+	DiscordRPC.small_image_text = "hai"
+
+	DiscordRPC.start_timestamp = int(Time.get_unix_time_from_system()) # "02:46 elapsed"
+	# DiscordRPC.end_timestamp = int(Time.get_unix_time_from_system()) + 3600 # +1 hour in unix time / "01:00:00 remaining"
+
+	DiscordRPC.refresh() # Always refresh after changing the values!
 
 
 func start_level() -> void:
@@ -36,12 +48,13 @@ func start_level() -> void:
 
 func _on_collectible_picked() -> void:
 	remaining -= 1
-	print(remaining)
+	print("candy left: ", remaining)
 	if remaining <= 0:
 		_show_hub.call_deferred()  # deferred because we're inside a physics callback
 
 # DEBUG function to insta collect all collectibles
-func _on_collect_all() -> void:
+func _on_collect_all(level) -> void:
+	print("Skipping level: ", level)
 	remaining = 1
 	Events.collectible_picked.emit()
 
