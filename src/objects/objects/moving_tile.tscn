@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cq2048fa2k8js"]
+
+[ext_resource type="Script" uid="uid://glcccmbhfd54" path="res://src/objects/objects/moving_tile.gd" id="1_l58mi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh4ne"]
+
+[node name="Node2D" type="Node2D" unique_id=872425265]
+
+[node name="Platform" type="AnimatableBody2D" parent="." unique_id=47537187]
+script = ExtResource("1_l58mi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1447572372]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_eh4ne")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=502619710]
+
+[node name="End" type="Marker2D" parent="." unique_id=457937799]
+position = Vector2(125, 0)
+
+[node name="Start" type="Marker2D" parent="." unique_id=257327557]

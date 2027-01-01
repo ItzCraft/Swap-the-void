@@ -6,12 +6,13 @@ var upgrades = {
 	"speed_level" = 1,
 	"timer_upgrade" = 1,
 	"magnet_level" = 1,
+	"swap_cooldown" = 0.25,
 	"ignore_ice" = false,
 	"map" = false,
 	"shield" = true,
 	"shield_2" = false,
 	"void_shield" = false,
-	"swap_cooldown" = 0.25
+	"dash" = false
 }
 
 func new_run() -> void:
@@ -26,5 +27,6 @@ func new_run() -> void:
 		"shield" = true,
 		"shield_2" = false,
 		"void_shield" = false,
-		"swap_cooldown" = 0.25
+		"swap_cooldown" = 0.25,
+		"dash" = false
 	}

@@ -8,23 +8,35 @@ signal layer_change(id: int)
 var speed: float = 1000
 var DEBUG: bool = true
 
+var dash_speed_multiplier: float = 2.0
+var dash_duration: float = 0.1
+var dash_timer: float = 0.0
+var dash_direction: Vector2 = Vector2.ZERO
+
 func _ready() -> void:
 	pass
 	
 func _physics_process(delta: float) -> void:
-	calcalate_velocity()
+	calcalate_velocity(delta)
 	
 func _process(delta: float) -> void:
 	change_layer()
+	
 	if Input.is_action_just_pressed("g"):
 		Events.collect_all.emit(GameState.level)
 	
-	
-	
-func calcalate_velocity():
+func calcalate_velocity(delta: float):
 	var direction: Vector2 = Vector2(Input.get_axis("a", "d"), Input.get_axis("w", "s")).normalized()
-	velocity = direction * speed * get_tile_speed() * Math.round_place(0.71*log(GameState.upgrades["speed_level"]+1), 3)
-	get_animation(direction, sprite)
+	if Input.is_action_just_pressed("shift") and direction != Vector2.ZERO and dash_timer <= 0:
+		dash_timer = dash_duration
+		dash_direction = direction
+		sprite.play("dash")
+	if dash_timer > 0:
+		dash_timer -= delta
+		velocity = dash_direction * speed * dash_speed_multiplier * get_tile_speed()
+	else:
+		velocity = direction * speed * get_tile_speed() * Math.round_place(0.71*log(GameState.upgrades["speed_level"]+1), 3)
+		get_animation(direction, sprite)
 	move_and_slide()
 
 func get_animation(direction: Vector2, sprite: AnimatedSprite2D) -> void:
@@ -32,13 +44,15 @@ func get_animation(direction: Vector2, sprite: AnimatedSprite2D) -> void:
 			Vector2.ZERO:
 				sprite.play("idle")
 			Vector2.UP:
-				pass # play upward animation
+				sprite.play('up')
 			Vector2.DOWN:
-				pass # play downward animation
+				sprite.play("down")
 			Vector2.RIGHT:
-				pass # play right animation
+				sprite.flip_h = false
+				sprite.play('right')
 			Vector2.LEFT:
-				pass # play left animation
+				sprite.flip_h = true
+				sprite.play('right')
 	
 func change_layer():
 	if Input.is_action_just_pressed("e"):
