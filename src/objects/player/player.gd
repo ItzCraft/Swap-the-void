@@ -44,15 +44,19 @@ func get_animation(direction: Vector2, sprite: AnimatedSprite2D) -> void:
 			Vector2.ZERO:
 				sprite.play("idle")
 			Vector2.UP:
-				sprite.play('up')
+				pass
+				#sprite.play('up')
 			Vector2.DOWN:
-				sprite.play("down")
+				pass
+				#sprite.play("down")
 			Vector2.RIGHT:
-				sprite.flip_h = false
-				sprite.play('right')
+				pass
+				#sprite.flip_h = false
+				#sprite.play('right')
 			Vector2.LEFT:
-				sprite.flip_h = true
-				sprite.play('right')
+				pass
+				#sprite.flip_h = true
+				#sprite.play('right')
 	
 func change_layer():
 	if Input.is_action_just_pressed("e"):

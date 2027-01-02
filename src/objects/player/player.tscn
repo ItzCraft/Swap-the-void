@@ -115,7 +115,6 @@ shape = SubResource("CapsuleShape2D_lbvim")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1037440849]
 visibility_layer = 2
-position = Vector2(-1.3333334, -1.3333333)
 zoom = Vector2(0.8, 0.8)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bs6e4olmow215" path="res://assets/sprites/tiles/regular/tile_map_default.png" id="1_tt3ps"]
 [ext_resource type="PackedScene" uid="uid://csmoho6bfy7ef" path="res://src/objects/player/player.tscn" id="2_kl6ip"]
+[ext_resource type="PackedScene" uid="uid://cq2048fa2k8js" path="res://src/objects/objects/moving_tile.tscn" id="3_kl6ip"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qoyli"]
 texture = ExtResource("1_tt3ps")
@@ -31,3 +32,6 @@ tile_set = SubResource("TileSet_eh4ne")
 
 [node name="Player" parent="." unique_id=1934754180 instance=ExtResource("2_kl6ip")]
 position = Vector2(34, 1)
+
+[node name="Node2D" parent="." unique_id=872425265 instance=ExtResource("3_kl6ip")]
+position = Vector2(183, 18)
