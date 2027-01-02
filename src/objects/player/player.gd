@@ -1,12 +1,18 @@
 class_name Player
 extends CharacterBody2D
 
-@onready var sprite := $AnimatedSprite2D
-
 signal layer_change(id: int)
 
+@onready var sprite := $AnimatedSprite2D
+
+@export var DEBUG: bool = true
+
 var speed: float = 1000
-var DEBUG: bool = true
+var health := 100:
+	set(value):
+		health = clampi(value, 0, 100)
+	get:
+		return health
 
 var dash_speed_multiplier: float = 2.0
 var dash_duration: float = 0.1

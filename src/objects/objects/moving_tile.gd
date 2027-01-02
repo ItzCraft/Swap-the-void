@@ -1,6 +1,6 @@
 extends AnimatableBody2D
 
-@onready var game = owner.get_node("/root/Layer_AD11")
+@onready var game = owner.get_node("Game/@Node2D@2")
 @onready var start = $"../Start" as Marker2D
 @onready var end  = $"../End" as Marker2D
 @export var speed := 100
