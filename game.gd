@@ -12,6 +12,7 @@ var remaining := 0
 func _ready() -> void:
 	Events.collectible_picked.connect(_on_collectible_picked)
 	Events.collect_all.connect(_on_collect_all)
+	Events.death.connect(_on_death)
 	GameState.new_run()
 	start_level()
 	DiscordRPC.app_id = 1587758235660587140 # Application ID
@@ -50,7 +51,7 @@ func _on_collectible_picked() -> void:
 	remaining -= 1
 	print("candy left: ", remaining)
 	if remaining <= 0:
-		_show_hub.call_deferred()  # deferred because we're inside a physics callback
+		_show_hub.call_deferred() 
 
 # DEBUG function to insta collect all collectibles
 func _on_collect_all(level) -> void:
@@ -65,14 +66,15 @@ func _show_hub() -> void:
 	current = hub
 	hub.continue_pressed.connect(_on_continue)
 
-
 func _on_continue() -> void:
 	GameState.level += 1
 	start_level()
-
 
 func _clear_current() -> void:
 	if current:
 		remove_child(current)
 		current.queue_free()
 		current = null
+
+func _on_death():
+	print("dead")

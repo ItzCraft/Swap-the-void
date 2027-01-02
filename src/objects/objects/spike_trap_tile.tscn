@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c8wg66xl3qi5i"]
+
+[ext_resource type="Script" uid="uid://cqjhh1x0uvftw" path="res://src/objects/objects/spike_trap_tile.gd" id="1_80ywx"]
+[ext_resource type="Texture2D" uid="uid://bv2comti2us88" path="res://assets/sprites/player/fork.png" id="2_0ahwn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eh4ne"]
+
+[node name="SpikeTrapTile" type="Area2D" unique_id=1752723102]
+script = ExtResource("1_80ywx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1149255902]
+scale = Vector2(24, 24)
+shape = SubResource("RectangleShape2D_eh4ne")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=304834309]
+texture = ExtResource("2_0ahwn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

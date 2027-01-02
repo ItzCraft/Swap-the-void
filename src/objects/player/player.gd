@@ -30,13 +30,16 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("g"):
 		Events.collect_all.emit(GameState.level)
+		
+	if health <= 0:
+		Events.death.emit()
 	
 func calcalate_velocity(delta: float):
 	var direction: Vector2 = Vector2(Input.get_axis("a", "d"), Input.get_axis("w", "s")).normalized()
 	if Input.is_action_just_pressed("shift") and direction != Vector2.ZERO and dash_timer <= 0:
 		dash_timer = dash_duration
 		dash_direction = direction
-		sprite.play("dash")
+		#sprite.play("dash")
 	if dash_timer > 0:
 		dash_timer -= delta
 		velocity = dash_direction * speed * dash_speed_multiplier * get_tile_speed()

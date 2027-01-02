@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://fvugkyhviwxf" path="res://assets/sprites/tiles/testing/test_tile1.png" id="4_ta001"]
 [ext_resource type="PackedScene" uid="uid://mk2t68k7ab10" path="res://src/objects/wall.tscn" id="5_4q2x5"]
 [ext_resource type="PackedScene" uid="uid://dgtdusemr522i" path="res://src/world/Collectables/collectible.tscn" id="6_j1ctv"]
+[ext_resource type="PackedScene" uid="uid://c8wg66xl3qi5i" path="res://src/objects/objects/spike_trap_tile.tscn" id="7_v4c4w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gkxpr"]
 texture = ExtResource("1_gkxpr")
@@ -198,3 +199,6 @@ position = Vector2(1122, 726)
 
 [node name="Entry" type="Marker2D" parent="." unique_id=1641266472]
 position = Vector2(71, -3)
+
+[node name="SpikeTrapTile" parent="." unique_id=1752723102 instance=ExtResource("7_v4c4w")]
+position = Vector2(1221, 47)
